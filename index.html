@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中欧个人信息保护法 · 学习对照 | China–EU Data Protection Law Study Comparator</title>
+<meta name="author" content="韩晓昱（慕尼黑大学法学硕士 LL.M.）">
+<meta name="copyright" content="© 2026 韩晓昱。保留所有权利。">
+<meta name="version" content="V1.0.0">
+<meta name="description" content="中欧个人信息保护法学习对照工具，法律效力分层，动态核验，场景化对比。仅供学习研究。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1ea; --paper-2:#fbf9f4; --ink:#1f1c17; --ink-soft:#4a463d; --ink-faint:#7d776a;
+    --rule:#d9d2c4; --rule-2:#e7e1d4;
+    --eu:#1c3f73; --eu-soft:#e7edf6; --cn:#9a1f24; --cn-soft:#f7e9e6;
+    --gold:#9a7b1f; --gold-soft:#f5edd6;
+    --t-hard:#1d6f4d; --t-hard-bg:#e6f1ea;
+    --t-reg:#2563a6; --t-reg-bg:#e6eef7;
+    --t-soft:#b07514; --t-soft-bg:#f6ecd8;
+    --t-case:#6b46a8; --t-case-bg:#efe9f6;
+    --t-prop:#bd4a1c; --t-prop-bg:#f9e7dd;
+    --shadow:0 1px 2px rgba(31,28,23,.06),0 8px 24px -12px rgba(31,28,23,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Noto Sans SC","Spectral",system-ui,sans-serif;
+    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:"Noto Serif SC","Spectral",Georgia,serif}
+  a{color:var(--eu);text-decoration:none}
+  header.top{
+    border-bottom:2px solid var(--ink);
+    background:
+      linear-gradient(180deg,var(--paper-2),var(--paper));
+    padding:26px clamp(16px,4vw,48px) 18px;
+  }
+  .kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+  h1.title{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(24px,4.4vw,40px);line-height:1.12;margin:.28em 0 .12em}
+  .subtitle{font-family:"Spectral",serif;font-style:italic;color:var(--ink-soft);font-size:clamp(15px,2.2vw,19px)}
+  .disclaimer{
+    margin-top:14px;border:1px solid var(--rule);border-left:4px solid var(--gold);
+    background:var(--gold-soft);border-radius:8px;padding:10px 14px;font-size:13.5px;color:#5c4a17;line-height:1.55;
+  }
+  .disclaimer b{color:#3f330f}
+  .wrap{display:grid;grid-template-columns:248px 1fr;gap:0;align-items:start}
+  @media(max-width:920px){.wrap{grid-template-columns:1fr}}
+  nav.side{
+    position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
+    border-right:1px solid var(--rule);padding:18px 14px 60px;background:var(--paper-2);
+  }
+  @media(max-width:920px){nav.side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--rule)}}
+  .search-box{position:relative;margin-bottom:14px}
+  .search-box input{
+    width:100%;padding:10px 32px 10px 12px;border:1px solid var(--rule);border-radius:8px;
+    font-family:inherit;font-size:14px;background:#fff;color:var(--ink);
+  }
+  .search-box input:focus{outline:none;border-color:var(--eu);box-shadow:0 0 0 3px var(--eu-soft)}
+  .search-box .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--ink-faint);font-size:16px;display:none;border:none;background:none}
+  .controls{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;font-size:13px}
+  .seg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fff}
+  .seg button{flex:1;border:none;background:none;padding:7px 4px;font-family:inherit;font-size:12.5px;color:var(--ink-soft);cursor:pointer}
+  .seg button.on{background:var(--ink);color:#fff;font-weight:600}
+  .toggle{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;color:var(--ink-soft)}
+  .toggle .sw{width:34px;height:19px;border-radius:11px;background:var(--rule);position:relative;transition:.18s;flex:none}
+  .toggle .sw::after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.18s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .toggle.on .sw{background:var(--cn)}
+  .toggle.on .sw::after{left:17px}
+  .navlist{list-style:none;margin:0;padding:0}
+  .navlist li a{
+    display:flex;gap:9px;align-items:baseline;padding:7px 9px;border-radius:7px;color:var(--ink-soft);
+    font-size:13.5px;line-height:1.35;cursor:pointer;border:1px solid transparent
+  }
+  .navlist li a:hover{background:#fff;border-color:var(--rule-2)}
+  .navlist li a.active{background:var(--ink);color:#fff}
+  .navlist li a.active .nnum{color:#cdbf9a}
+  .nnum{font-family:"Spectral",serif;font-size:12px;color:var(--ink-faint);min-width:20px;font-weight:600}
+  .star-dot{color:var(--gold);font-size:11px}
+  .navlist li a.active .star-dot{color:#f0d98a}
+  main{padding:26px clamp(16px,3.5vw,44px) 90px;min-width:0;max-width:1080px}
+  .legend{
+    border:1px solid var(--rule);border-radius:12px;background:var(--paper-2);padding:14px 16px;margin-bottom:24px;
+  }
+  .legend h3{margin:0 0 10px;font-size:13px;letter-spacing:.06em;color:var(--ink-faint);font-weight:600;text-transform:uppercase}
+  .lvls{display:flex;flex-wrap:wrap;gap:8px}
+  .lvl{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px;line-height:1.3;white-space:nowrap}
+  .lvl::before{content:"";width:7px;height:7px;border-radius:50%}
+  .lvl-hard{background:var(--t-hard-bg);color:var(--t-hard)} .lvl-hard::before{background:var(--t-hard)}
+  .lvl-reg{background:var(--t-reg-bg);color:var(--t-reg)} .lvl-reg::before{background:var(--t-reg)}
+  .lvl-soft{background:var(--t-soft-bg);color:var(--t-soft)} .lvl-soft::before{background:var(--t-soft)}
+  .lvl-case{background:var(--t-case-bg);color:var(--t-case)} .lvl-case::before{background:var(--t-case)}
+  .lvl-prop{background:var(--t-prop-bg);color:var(--t-prop)} .lvl-prop::before{background:var(--t-prop)}
+  .legend .note{margin-top:10px;font-size:12px;color:var(--ink-faint);line-height:1.5}
+  .livebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule)}
+  .btn{font-family:inherit;font-size:13px;font-weight:600;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .btn:hover{background:#000}
+  .btn[disabled]{opacity:.55;cursor:default}
+  .btn.ghost{background:#fff;color:var(--ink)}
+  .live-status{font-size:12.5px;color:var(--ink-faint);line-height:1.5}
+  .live-status.err{color:var(--t-prop)}
+  .spin{width:13px;height:13px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .live-results{margin-top:10px;font-size:13px;display:none}
+  .live-results .lr{padding:8px 10px;border:1px solid var(--rule);border-radius:8px;margin-bottom:6px;background:#fff;line-height:1.5}
+  .live-results .lr .nm{font-weight:600}
+  #searchResults{display:none;margin-bottom:24px}
+  .sr-head{font-size:13px;color:var(--ink-faint);margin-bottom:10px;letter-spacing:.04em}
+  .sr-item{display:block;width:100%;text-align:left;border:1px solid var(--rule);border-radius:10px;background:var(--paper-2);padding:12px 14px;margin-bottom:8px;cursor:pointer;font-family:inherit}
+  .sr-item:hover{border-color:var(--eu);box-shadow:var(--shadow)}
+  .sr-item .sr-t{font-weight:600;font-family:"Noto Serif SC",serif;margin-bottom:3px;color:var(--ink)}
+  .sr-item .sr-num{color:var(--ink-faint);font-family:"Spectral",serif;font-weight:600;font-size:12px}
+  .sr-item .sr-snip{font-size:13px;color:var(--ink-soft);line-height:1.5}
+  mark{background:#fbe6a0;color:inherit;padding:0 1px;border-radius:2px}
+  .sr-empty{padding:18px;border:1px dashed var(--rule);border-radius:10px;color:var(--ink-faint);text-align:center}
+  .ov-intro{font-family:"Spectral",serif;font-size:17px;color:var(--ink-soft);line-height:1.7;margin-bottom:20px}
+  .keytable{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:13.5px}
+  .keytable th,.keytable td{border:1px solid var(--rule);padding:9px 11px;vertical-align:top;text-align:left}
+  .keytable thead th{background:var(--ink);color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.03em}
+  .keytable th.eu{background:var(--eu)} .keytable th.cn{background:var(--cn)}
+  .keytable tbody td:first-child{font-weight:600;font-family:"Noto Serif SC",serif;background:var(--paper-2);width:120px}
+  .keytable tr:nth-child(even) td{background:#faf8f2}
+  .keytable .star{color:var(--gold)}
+  .ov-cards{display:grid;gap:12px;margin-top:22px}
+  .ov-card{border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:10px;background:var(--paper-2);padding:13px 16px;cursor:pointer}
+  .ov-card:hover{box-shadow:var(--shadow)}
+  .ov-card h4{margin:0 0 5px;font-family:"Noto Serif SC",serif;font-size:15.5px}
+  .ov-card p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.55}
+  section.topic{display:none;animation:fade .25s ease}
+  section.topic.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .t-head{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
+  .t-num{font-family:"Spectral",serif;font-weight:700;font-size:14px;color:var(--ink-faint);letter-spacing:.1em}
+  .t-zh{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(21px,3.4vw,30px);line-height:1.15;margin:.18em 0 .08em}
+  .t-en{font-family:"Spectral",serif;font-style:italic;color:var(--ink-soft);font-size:16px}
+  .t-intro{color:var(--ink-soft);font-size:14.5px;margin-top:8px}
+  .summary{
+    border:1px solid var(--rule);background:var(--paper-2);border-radius:12px;padding:15px 18px;margin-bottom:18px;
+  }
+  .summary .lbl{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-bottom:7px}
+  .summary p{margin:0;font-size:15px;line-height:1.72}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}}
+  .col{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff}
+  .col .ch{padding:10px 15px;font-weight:700;font-family:"Noto Serif SC",serif;color:#fff;display:flex;align-items:center;gap:8px;font-size:15px}
+  .col.eu .ch{background:var(--eu)} .col.cn .ch{background:var(--cn)}
+  .col .ch .flag{font-size:12px;font-weight:500;opacity:.85;font-family:"Spectral",serif;font-style:italic}
+  .col .cbody{padding:13px 15px;font-size:14px;line-height:1.66}
+  .col .cbody p{margin:0 0 9px} .col .cbody p:last-child{margin-bottom:0}
+  .col .cbody ul{margin:4px 0 9px;padding-left:18px} .col .cbody li{margin-bottom:4px}
+  .detail-only{display:block}
+  body.brief .detail-only{display:none}
+  body.brief .summary{margin-bottom:14px}
+  .diff{border:1px solid var(--gold);background:var(--gold-soft);border-radius:12px;padding:14px 18px;margin:14px 0 6px;position:relative}
+  .diff .dh{font-family:"Noto Serif SC",serif;font-weight:700;color:#6e5512;font-size:14.5px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .diff p{margin:0;font-size:14px;line-height:1.68;color:#4f3f12}
+  .diff .star-tag{background:var(--gold);color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.05em}
+  .refs{margin-top:18px;border-top:1px solid var(--rule);padding-top:12px}
+  .refs .rh{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-bottom:9px}
+  .refs .rgroup{margin-bottom:8px}
+  .refs .rglbl{font-size:11.5px;color:var(--ink-faint);margin-right:6px;font-weight:600}
+  .cite{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:500;padding:1.5px 8px;border-radius:14px;line-height:1.5;border:1px solid;margin:1px 2px;white-space:nowrap;cursor:pointer;transition:.12s}
+  .cite .ext{font-size:9px;opacity:.7}
+  .cite:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .cite-hard{background:var(--t-hard-bg);color:var(--t-hard);border-color:#bfe0cd}
+  .cite-reg{background:var(--t-reg-bg);color:var(--t-reg);border-color:#bfd5ef}
+  .cite-soft{background:var(--t-soft-bg);color:var(--t-soft);border-color:#e7d3a6}
+  .cite-case{background:var(--t-case-bg);color:var(--t-case);border-color:#d6c8ec}
+  .cite-prop{background:var(--t-prop-bg);color:var(--t-prop);border-color:#eccab8}
+  .cite-2nd{background:#efece4;color:#5a5346;border-color:#ddd6c8;font-style:italic}
+  .cite-nolink{cursor:help;opacity:.85}
+  .cite-nolink .ext{display:none}
+  .src-filter{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 18px}
+  .src-filter button{font-family:inherit;font-size:12px;font-weight:600;border:1px solid var(--rule);background:#fff;color:var(--ink-soft);border-radius:20px;padding:5px 13px;cursor:pointer}
+  .src-filter button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .srcgrid{display:grid;gap:9px}
+  .srcrow{border:1px solid var(--rule);border-radius:10px;background:var(--paper-2);padding:11px 14px;display:flex;gap:12px;align-items:flex-start}
+  .srcrow .meta{flex:1;min-width:0}
+  .srcrow .snm{font-weight:600;font-family:"Noto Serif SC",serif;font-size:14.5px;line-height:1.3}
+  .srcrow .sdesc{font-size:12.5px;color:var(--ink-soft);margin-top:3px;line-height:1.5}
+  .srcrow .sdate{font-size:11.5px;color:var(--ink-faint);margin-top:4px;font-family:"Spectral",serif}
+  .srcrow a.open{flex:none;align-self:center;font-size:12px;font-weight:600;border:1px solid var(--eu);color:var(--eu);border-radius:7px;padding:6px 11px;white-space:nowrap}
+  .srcrow a.open:hover{background:var(--eu);color:#fff}
+  .srcrow a.open.nolink{border-color:var(--rule);color:var(--ink-faint);cursor:default}
+  .srcrow a.open.nolink:hover{background:none;color:var(--ink-faint)}
+  footer{border-top:2px solid var(--ink);margin-top:40px;padding:22px clamp(16px,4vw,48px);font-size:12.5px;color:var(--ink-faint);line-height:1.7}
+  footer b{color:var(--ink-soft)}
+  .ttl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+  .pill{font-size:11px;background:#fff;border:1px solid var(--rule);border-radius:20px;padding:2px 10px;color:var(--ink-faint)}
+  .backtop{display:inline-block;margin-top:10px;font-size:13px;color:var(--eu);cursor:pointer;font-weight:600}
+  .version-info{font-family:"Spectral",serif;font-size:11px;margin-top:4px;color:var(--ink-faint);}
+</style>
+</head>
+<body class="brief">
+<header class="top">
+  <div class="kicker">数据合规研究 · Data Compliance Study Aid</div>
+  <h1 class="title serif">中欧个人信息保护法 · 学习对照</h1>
+  <div class="subtitle">China–EU Data Protection Law — Study Comparator · 现行法 / 行政法规 / 软法指南 / 判例 / 提案 分层对照</div>
+  <div class="ttl-row">
+    <span class="pill">内容整理截至 2026年6月</span>
+    <span class="pill">每条结论附官方来源链接</span>
+    <span class="pill">支持法规状态实时核验</span>
+    <span class="pill">版本 V1.0.0 · 2026-06</span>
+  </div>
+  <div class="disclaimer">
+    <b>使用须知：</b>本页是<b>学习与研究辅助工具，不构成法律意见</b>。所有条文编号、效力状态与结论<b>请以官方原文为准</b>——每条都已附可点击的官方来源（全国人大、国务院、网信办、商务部、EUR-Lex、EDPB、欧盟委员会、CJEU）及部分律所/权威解读链接。法律会更新，使用前请点击下方「实时核验」或直接核对官方链接。涉及具体业务，请咨询执业律师。
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="side">
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="检索：法条号 / 关键词 / GDPR / 跨境…" autocomplete="off">
+      <button class="clr" id="searchClear" title="清除">×</button>
+    </div>
+    <div class="controls">
+      <div class="seg" id="modeSeg" title="切换显示详略">
+        <button data-mode="brief" class="on">简明版（速览/复习）</button>
+        <button data-mode="detail">详细版（条文）</button>
+      </div>
+      <label class="toggle" id="diffToggle"><span class="sw"></span><span>只看 ★ 关键分歧</span></label>
+    </div>
+    <ul class="navlist" id="navList"></ul>
+  </nav>
+
+  <main id="main">
+    <div class="legend" id="legendBox">
+      <h3>效力分层图例 · Legal-status legend</h3>
+      <div class="lvls">
+        <span class="lvl lvl-hard">现行硬法（法律）</span>
+        <span class="lvl lvl-reg">行政法规 / 部门规章</span>
+        <span class="lvl lvl-soft">软法 / 指南 / 推荐性标准</span>
+        <span class="lvl lvl-case">判例</span>
+        <span class="lvl lvl-prop">提案（未生效）</span>
+      </div>
+      <div class="note">
+        正文中每个来源标签按上述颜色分层：例如 <span class="cite cite-hard">GDPR Art. 6(1)(f)<span class="ext">↗</span></span> 为现行硬法、<span class="cite cite-soft">EDPB 指南 1/2024<span class="ext">↗</span></span> 为软法、<span class="cite cite-prop">Digital Omnibus<span class="ext">↗</span></span> 为<b>提案、尚未生效</b>。灰色斜体 <span class="cite cite-2nd">律所/权威解读</span> 为二手参考（非法律渊源）。点击任一标签可跳转官方原文。
+      </div>
+      <div class="livebar">
+        <button class="btn" id="liveBtn">⟳ 实时核验法规状态</button>
+        <button class="btn ghost" id="srcBtn">查看完整来源索引</button>
+        <span class="live-status" id="liveStatus">可在 claude.ai 客户端内联网核验下列「移动中」事项的最新状态；本地打开时该功能不可用，请直接点官方链接核对。</span>
+      </div>
+      <div class="live-results" id="liveResults"></div>
+    </div>
+
+    <div id="searchResults"></div>
+
+    <section class="topic show" id="overview" data-key="0">
+      <div class="t-head">
+        <div class="t-num">总览 · OVERVIEW</div>
+        <div class="t-zh serif">关键分歧总览</div>
+        <div class="t-en">Where the two regimes diverge most — and why</div>
+      </div>
+      <p class="ov-intro serif">
+        中国与欧盟都建立了体系化的个人信息/数据保护制度，框架上有大量相似（域外效力、数据主体权利、跨境限制、问责义务）。但两者立法<b>路径与重心不同</b>：欧盟以 <span class="cite cite-hard" data-src="gdpr">GDPR<span class="ext">↗</span></span> 为单一支柱、以个人权利为本位；中国是<b>「民法典（私法）＋ 三法（网安/数安/个保）＋ 行政法规 ＋ 推荐性国家标准」</b>的层叠式、公私法融合模式。下表与卡片汇总分歧最大、实务与考试最常考的几处（★）。
+      </p>
+      <table class="keytable">
+        <thead><tr><th>维度</th><th class="eu">欧盟 EU</th><th class="cn">中国 China</th></tr></thead>
+        <tbody>
+          <tr><td>合法性基础 <span class="star">★</span></td><td>六项基础含「正当利益」(Art.6(1)(f))，灵活、需三步测试</td><td>七项法定情形，<b>无一般性「正当利益」</b>基础</td></tr>
+          <tr><td>同意 <span class="star">★</span></td><td>consent / explicit consent 两档</td><td>叠加<b>「单独同意」</b>：敏感、对外提供、公开、跨境逐项授权</td></tr>
+          <tr><td>敏感数据</td><td>Art.9 <b>封闭式</b>类型列举</td><td>§28 <b>开放式</b>「危害后果」定义，范围更宽（含金融账户、行踪、不满14周岁未成年人）</td></tr>
+          <tr><td>跨境传输 <span class="star">★</span></td><td>充分性认定 + SCC/BCR + 减损情形（Schrems II：需传输影响评估）</td><td>安全评估 / 标准合同 / 保护认证三轨，<b>政府前置 + 单独同意</b>；自贸区负面清单豁免</td></tr>
+          <tr><td>数据本地化</td><td>原则不强制本地化</td><td>CIIO 及达量处理者<b>境内存储</b>，出境前评估</td></tr>
+          <tr><td>泄露通知</td><td>72 小时内通知监管（Art.33）</td><td>§57「立即」补救并通知，<b>无固定小时数</b></td></tr>
+          <tr><td>罚则</td><td>≤ €2000万 或全球营业额 4%（Art.83）</td><td>≤ ¥5000万 或上一年营业额 5%；并罚责任个人、可禁业（§66）</td></tr>
+          <tr><td>监管</td><td>独立 DPA + 一站式机制 + EDPB</td><td>网信办统筹 + 行业分工；检察/消协<b>公益诉讼</b></td></tr>
+          <tr><td>数据要素 / 出口管制</td><td>《数据法案》：IoT 数据获取、云切换、B2G</td><td>「数据二十条」+《网络数据安全管理条例》；并叠加<b>出口管制对「相关数据」的视同出口</b>规则</td></tr>
+        </tbody>
+      </table>
+      <div class="ov-cards" id="ovCards"></div>
+    </section>
+
+    <div id="topicHost"></div>
+
+    <section class="topic" id="sources" data-key="0">
+      <div class="t-head">
+        <div class="t-num">附录 · SOURCES</div>
+        <div class="t-zh serif">法律渊源与参考索引</div>
+        <div class="t-en">Sources index — filter by legal status</div>
+      </div>
+      <p class="t-intro">按效力分层筛选。<b>一手来源</b>=官方原文（可作引用依据）；<b>二手参考</b>=律所/权威机构解读（仅供理解，非法律渊源）。点击「打开」跳转官方页面。</p>
+      <div class="src-filter" id="srcFilter">
+        <button data-f="all" class="on">全部</button>
+        <button data-f="hard">现行硬法</button>
+        <button data-f="reg">行政法规/规章</button>
+        <button data-f="soft">软法/指南/标准</button>
+        <button data-f="case">判例</button>
+        <button data-f="prop">提案</button>
+        <button data-f="2nd">二手参考</button>
+      </div>
+      <div class="srcgrid" id="srcGrid"></div>
+    </section>
+
+    <span class="backtop" onclick="go('overview')">↑ 返回总览</span>
+  </main>
+</div>
+
+<footer>
+  <b>中欧个人信息保护法 · 学习对照（China–EU Data Protection Law Study Comparator）</b><br>
+  定位：学习/研究辅助页面，非法律意见、非「系统」。技术上为单文件 HTML（无后端、无数据库）；「实时核验」通过联网检索按需刷新「移动中」事项的状态，并以官方链接为锚点。<br>
+  内容整理截至 <b>2026年6月</b>。法律持续更新，<b>引用前务必核对官方原文</b>。一手依据来自全国人大（npc.gov.cn / flk.npc.gov.cn）、中国政府网（gov.cn）、网信办（cac.gov.cn）、商务部（mofcom.gov.cn）、EUR-Lex、EDPB、欧盟委员会与 CJEU；二手参考来自中伦、锦天城、环球、Hogan Lovells、DLA Piper、DataGuidance/OneTrust、Bloomberg Law、Reed Smith、Covington、IAPP 等公开文章。
+  <div class="version-info" style="margin-top:12px; border-top:1px solid var(--rule); padding-top:10px;">
+    © 2026 韩晓昱 (慕尼黑大学法学硕士 LL.M.) · 版本 V1.0.0 (2026-06)<br>
+    本工具为个人独立开发的学习辅助项目，保留所有权利。未经作者书面许可，禁止整体或部分复制、修改后重新发布，但允许个人学习使用及非商业性转载（须注明完整出处及链接）。
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   SOURCE REGISTRY — every entry has a verified official URL
+   (or is flagged nolink). type drives colour + status filter.
+   tier: 'primary' (legal source) | 'secondary' (commentary)
+   ============================================================ */
+const SRC = {
+  /* ---- EU hard law ---- */
+  gdpr:{label:"GDPR (Reg. 2016/679)",type:"hard",tier:"primary",jur:"EU",date:"生效 2018-05-25",url:"https://eur-lex.europa.eu/eli/reg/2016/679/oj",desc:"欧盟《通用数据保护条例》官方综合版（EUR-Lex）。"},
+  dataact:{label:"Data Act (Reg. 2023/2854)",type:"hard",tier:"primary",jur:"EU",date:"核心条款自 2025-09-12 适用",url:"https://eur-lex.europa.eu/eli/reg/2023/2854/oj",desc:"欧盟《数据法案》。生效 2024-01-11，核心义务 2025-09-12 起适用；云互操作 2026-09-12。"},
+  /* ---- EU case law ---- */
+  knltb:{label:"CJEU C-621/22 (KNLTB)",type:"case",tier:"primary",jur:"EU",date:"判决 2024-10-04",url:"https://curia.europa.eu/juris/liste.jsf?num=C-621/22",desc:"欧盟法院：商业利益可构成「正当利益」，但仍须通过三步测试；儿童利益往往占优。"},
+  schrems2:{label:"CJEU C-311/18 (Schrems II)",type:"case",tier:"primary",jur:"EU",date:"判决 2020-07-16",url:"https://curia.europa.eu/juris/liste.jsf?num=C-311/18",desc:"欧盟法院：废止 Privacy Shield；使用 SCC 须个案评估接收国法律（传输影响评估 TIA）。"},
+  /* ---- EU soft law ---- */
+  edpb_li:{label:"EDPB Guidelines 1/2024",type:"soft",tier:"primary",jur:"EU",date:"征求意见稿 2024-10-08；咨询至 2024-11-20；最终版尚未正式通过",url:"https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2024/guidelines-12024-processing-personal-data-based_en",desc:"关于 Art.6(1)(f)「正当利益」的指南。属软法（非强制但被广泛遵循）。官方页面仍标注为公众咨询版本。"},
+  /* ---- EU proposal ---- */
+  omnibus:{label:"Digital Omnibus（提案）",type:"prop",tier:"primary",jur:"EU",date:"委员会提案 2025-11-19；待欧洲议会与理事会审议",url:"https://commission.europa.eu/news-and-media/news/simpler-digital-rules-help-eu-businesses-grow-2025-11-19_en",desc:"欧盟委员会「数字综合简化」立法提案，拟修订 GDPR、ePrivacy、NIS2、数据法案等。⚠ 仍是提案，尚未生效。"},
+  omnibus_faq:{label:"EC Digital Package FAQ",type:"prop",tier:"primary",jur:"EU",date:"2025-11-19",url:"https://digital-strategy.ec.europa.eu/en/faqs/digital-package",desc:"欧盟委员会对 Digital Omnibus 拟修订内容的官方问答（含个人数据定义澄清、DPIA、cookie 改革等）。"},
+  /* ---- China national laws (hard) ---- */
+  pipl:{label:"个人信息保护法（PIPL）",type:"hard",tier:"primary",jur:"CN",date:"施行 2021-11-01",url:"http://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html",desc:"《中华人民共和国个人信息保护法》全文（中国人大网）。"},
+  dsl:{label:"数据安全法（DSL）",type:"hard",tier:"primary",jur:"CN",date:"施行 2021-09-01",url:"http://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311888.html",desc:"《中华人民共和国数据安全法》全文（中国人大网）。确立数据分类分级、重要数据制度。"},
+  csl:{label:"网络安全法（CSL）",type:"hard",tier:"primary",jur:"CN",date:"施行 2017-06-01",url:"https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf8276f093d",desc:"《中华人民共和国网络安全法》全文（国家法律法规数据库）。CIIO、网络运营者义务、本地化基础。"},
+  civil:{label:"民法典（Civil Code）",type:"hard",tier:"primary",jur:"CN",date:"施行 2021-01-01",url:"http://www.npc.gov.cn/npc/c2/c30834/202006/t20200602_306457.html",desc:"《中华人民共和国民法典》全文（中国人大网）。第1032–1039条规定隐私权与个人信息保护。"},
+  /* ---- China admin regulation ---- */
+  ndsmr:{label:"网络数据安全管理条例（国务院令790号）",type:"reg",tier:"primary",jur:"CN",date:"施行 2025-01-01",url:"https://www.gov.cn/gongbao/2024/issue_11646/202410/content_6980863.html",desc:"国务院行政法规，9章64条，细化三法。含重要数据、跨境、平台义务、合规审计。国务院公报版。"},
+  /* ---- China rules / normative (CAC) ---- */
+  cbdf:{label:"促进和规范数据跨境流动规定",type:"reg",tier:"primary",jur:"CN",date:"公布施行 2024-03-22",url:"https://www.cac.gov.cn/2024-03/22/c_1712776626063831.htm",desc:"网信办规定。设豁免情形与自贸区负面清单，放宽跨境申报。"},
+  cac_qa:{label:"数据出境安全管理政策问答（2025-04）",type:"soft",tier:"primary",jur:"CN",date:"2025-04-09",url:"https://www.cac.gov.cn/2025-04/09/c_1745906286623776.htm",desc:"网信办政策口径（软性指引）：必要性评估、负面清单一致性、集团合并申报等。"},
+  cac_qa2:{label:"数据出境安全管理政策问答（2025-10）",type:"soft",tier:"primary",jur:"CN",date:"2025-10-31",url:"https://www.cac.gov.cn/2025-10/31/c_1763633376984070.htm",desc:"网信办政策口径续篇：标准合同备案、重新订立合同情形等。"},
+  neglist:{label:"数据出境负面清单（网信办专栏）",type:"reg",tier:"primary",jur:"CN",date:"持续更新",url:"https://www.cac.gov.cn/wxzw/sjzl/sjcjfmqd/A09370806index_1.htm",desc:"各自贸试验区数据出境负面清单汇总入口（行业与场景各异）。"},
+  /* ---- China export control / outbound investment ---- */
+  ftl:{label:"对外贸易法（2025修订）",type:"hard",tier:"primary",jur:"CN",date:"2025-12 修订；施行 2026-03-01",url:"https://www.12371.cn/2025/12/28/ARTI1766892142061322.shtml",desc:"《中华人民共和国对外贸易法》。2025年修订首次纳入数字贸易，并将责任扩及为违规提供支持/便利的主体。"},
+  techcat:{label:"禁止出口限制出口技术目录（2025年第28号）",type:"reg",tier:"primary",jur:"CN",date:"2025-07-15 调整发布",url:"https://fms.mofcom.gov.cn/zcfg/jsjckzcfg/art/2025/art_ba35a101c22c4f6e844f749cb0a98552.html",desc:"商务部、科技部公告。禁止出口技术不得出口，限制出口技术实行许可证管理；军民两用纳入出口管制。"},
+  techexp_qa:{label:"商务部就技术出口管理答记者问（2025-07）",type:"soft",tier:"primary",jur:"CN",date:"2025-07-17",url:"https://www.mofcom.gov.cn/syxwfb/art/2025/art_072f1b88bcb4415fae1f05bbd569fd50.html",desc:"商务部口径：技术出口含「通过贸易、投资或经济技术合作转移技术」；动态调整目录。"},
+  /* ---- China recommended standard (soft, no canonical URL verified) ---- */
+  gbt35273:{label:"GB/T 35273《个人信息安全规范》",type:"soft",tier:"primary",jur:"CN",date:"推荐性国家标准",url:null,desc:"全国信息安全标准化技术委员会推荐性国家标准（非强制）。实务常用的告知同意、最小必要等操作指引。请于国家标准全文公开系统（openstd.samr.gov.cn）检索最新版。"},
+  /* ---- Secondary: law-firm / authoritative commentary ---- */
+  dataguidance:{label:"DataGuidance/OneTrust：GDPR v. PIPL",type:"hard",tier:"secondary",jur:"—",date:"对照报告",url:"https://www.dataguidance.com/sites/default/files/gdpr_v_pipl_.pdf",desc:"二手参考：逐条对照 GDPR 与 PIPL（术语、范围、敏感数据、权利、跨境）。"},
+  chinabriefing:{label:"China Briefing：PIPL vs GDPR",type:"hard",tier:"secondary",jur:"—",date:"合规分析",url:"https://www.china-briefing.com/news/pipl-vs-gdpr-key-differences-and-implications-for-compliance-in-china/",desc:"二手参考（Dezan Shira）：敏感个人信息范围、属地/事项范围对照。"},
+  bloomberg:{label:"Bloomberg Law：GDPR vs PIPL",type:"hard",tier:"secondary",jur:"—",date:"对照表",url:"https://pro.bloomberglaw.com/insights/privacy/consumer-data-privacy-eus-gdpr-vs-chinas-pipl/",desc:"二手参考：要点对照表（引 DLA Piper、Hogan Lovells 等观点）。"},
+  hl_li:{label:"Hogan Lovells：EDPB 正当利益指南评析",type:"soft",tier:"secondary",jur:"—",date:"2024-10",url:"https://www.hoganlovells.com/en/publications/new-rigorous-but-practical-edpb-guidelines-on-legitimate-interest-open-for-consultation",desc:"二手参考：解读 EDPB 指南 1/2024 与三步测试。"},
+  zl_techexp:{label:"中伦：技术出口「穿透式审查」",type:"hard",tier:"secondary",jur:"—",date:"2025",url:"https://www.zhonglun.com/research/articles/55421.html",desc:"二手参考：AI 时代技术与数据高度耦合，数据跨境可独立构成出口管制合规风险。"},
+  zl_export:{label:"中伦：2025出口管制体系升级",type:"reg",tier:"secondary",jur:"—",date:"2025",url:"https://www.zhonglun.com/research/articles/55035.html",desc:"二手参考：出口管制由「物项管控」向「信息与数据安全」拓展。"},
+  allbright:{label:"锦天城：自贸区数据出境便利化",type:"reg",tier:"secondary",jur:"—",date:"2025",url:"https://www.allbrightlaw.com/SH/CN/10475/fe9b1389770f49df.aspx",desc:"二手参考：北京/上海/天津/广东/福建自贸区负面清单实践（行业各异）。"},
+  glo:{label:"环球：评数据出境政策问答(2025-04)",type:"soft",tier:"secondary",jur:"—",date:"2025-04",url:"https://www.glo.com.cn/Content/2025/04-30/1546311665.html",desc:"二手参考：对网信办政策问答的实务评析。"},
+  reedsmith:{label:"Reed Smith：Digital Omnibus 解读",type:"prop",tier:"secondary",jur:"—",date:"2026-02",url:"https://www.reedsmith.com/articles/the-eu-commissions-digital-package-reforming-gdpr/",desc:"二手参考：Digital Omnibus 立法路径（议会→理事会→三方协商），强调改革尚远。"},
+  covington:{label:"Covington：Digital Omnibus 修订要点",type:"prop",tier:"secondary",jur:"—",date:"2025-11",url:"https://www.insideprivacy.com/eu-data-protection/european-commission-proposes-revisions-to-gdpr-and-other-digital-rules-under-digital-omnibus-package/",desc:"二手参考：拟新增 AI 处理的正当利益基础、个人数据定义澄清等（均为提案）。"},
+  iapp:{label:"IAPP：Digital Omnibus 分析",type:"prop",tier:"secondary",jur:"—",date:"2025-12",url:"https://iapp.org/news/a/eu-digital-omnibus-analysis-of-key-changes",desc:"二手参考：Digital Omnibus 关键变化概览。"},
+};
+
+const TYPE_META={
+  hard:{cls:"hard",zh:"现行硬法"}, reg:{cls:"reg",zh:"行政法规/规章"},
+  soft:{cls:"soft",zh:"软法/指南/标准"}, case:{cls:"case",zh:"判例"}, prop:{cls:"prop",zh:"提案"}
+};
+
+function chip(id,label){
+  const s=SRC[id];
+  if(!s){return label||id;}
+  const cls = s.tier==="secondary" ? "cite-2nd" : "cite-"+s.type;
+  const txt = label || s.label;
+  const title = (s.label+" · "+TYPE_META[s.type].zh+" · "+s.date).replace(/"/g,"&quot;");
+  if(!s.url){
+    return `<span class="cite ${cls} cite-nolink" title="${title}">${txt}</span>`;
+  }
+  return `<a class="cite ${cls}" href="${s.url}" target="_blank" rel="noopener" title="${title}">${txt}<span class="ext">↗</span></a>`;
+}
+function linkify(str){
+  return str.replace(/\[\[([a-z0-9_]+)(?:\|([^\]]+))?\]\]/g,(m,id,lab)=>chip(id,lab));
+}
+
+const TOPICS=[
+ {
+  id:"frame", num:"Ⅰ", zh:"立法体系与法律渊源", en:"Legislative framework & sources", star:false,
+  intro:"两套体系的「骨架」如何搭建。",
+  summary:`欧盟以单一的 [[gdpr]] 为支柱，辅以 [[dataact]]、判例（[[schrems2]]、[[knltb]]）和 [[edpb_li|EDPB 指南]] 等软法，体系集中、以个人权利为本位。中国则是<b>层叠式、公私法融合</b>：私法层为 [[civil|民法典 §1032–1039]]，公法层为「三法」[[pipl]]、[[dsl]]、[[csl]]，再由 [[ndsmr|《网络数据安全管理条例》]] 等行政法规细化，并大量依赖 [[gbt35273|GB/T 推荐性标准]]。理解中国制度必须同时读这几层，而非只看个保法。`,
+  eu:`<p>欧盟以 [[gdpr|GDPR]] 为统一支柱，直接适用于全体成员国，旨在统一标准、降低跨国合规成本（参 [[bloomberg]]）。</p>
+      <p>配套层次：横向的 [[dataact|《数据法案》]]（数据要素）、ePrivacy 指令（电子通信/cookie）；<b>判例法</b>对条文有实质塑造作用（[[schrems2]]、[[knltb]]）；[[edpb_li|EDPB 指南]] 等为<b>软法</b>——不具强制力但被监管机构普遍遵循。</p>`,
+  cn:`<p><b>私法层：</b>[[civil|民法典]] 人格权编将「个人信息受法律保护」确立为民事权利（§1034），隐私权与个人信息分层保护（§1032、§1034）。</p>
+      <p><b>公法「三法」：</b>[[csl|网络安全法]]（2017）→ [[dsl|数据安全法]]（2021，数据分类分级/重要数据）→ [[pipl|个人信息保护法]]（2021，个人信息处理规则）。</p>
+      <p><b>行政法规/规章：</b>[[ndsmr|《网络数据安全管理条例》]]（2025，细化三法）、各类网信办办法。</p>
+      <p><b>推荐性标准：</b>[[gbt35273|GB/T 35273]] 等提供操作指引（非强制）。</p>`,
+  diff:`欧盟＝<b>「一部法 + 判例 + 软法」</b>的集中模式；中国＝<b>「民法典 + 三法 + 行政法规 + 国家标准」</b>的层叠融合模式。把中国制度等同于「中国版 GDPR」会遗漏私法与行政法规层。`,
+  refs:{primary:["gdpr","dataact","civil","pipl","dsl","csl","ndsmr","gbt35273"],secondary:["bloomberg","dataguidance"]}
+ },
+ {
+  id:"concept", num:"Ⅱ", zh:"核心概念与定义", en:"Core concepts & definitions", star:false,
+  intro:"个人信息、敏感数据、匿名化、处理者角色的定义路径。",
+  summary:`两法都以「可识别性」界定个人信息（[[gdpr|GDPR Art.4]]；[[pipl|PIPL §4]]、[[civil|民法典 §1034]]），且都把匿名化数据排除在外。差异在术语与颗粒度：GDPR 单独定义了在线标识符、健康、生物识别、基因数据等子类，PIPL 未逐一定义（参 [[dataguidance]]）。角色术语上中国用「个人信息处理者 / 受托人」对应 GDPR 的 controller / processor，功能相近但不照搬二分。`,
+  eu:`<p>[[gdpr|Art.4]]：personal data = 与已识别或可识别自然人有关的任何信息；并单列 online identifiers、health、biometric、genetic 等定义。匿名化数据不受 GDPR 约束。</p>
+      <p>角色：data controller（决定目的与手段）、data processor（受控者委托处理）。</p>`,
+  cn:`<p>[[pipl|PIPL §4]]：个人信息＝以电子或其他方式记录的、与已识别或可识别自然人有关的各种信息，<b>不包括匿名化处理后的信息</b>。</p>
+      <p>[[civil|民法典 §1034]] 同采可识别性标准，并将「私密信息」优先适用隐私权规定、其余适用个人信息保护规定。</p>
+      <p>角色：「个人信息处理者」≈controller；「受托处理」≈processor。PIPL 未逐一定义在线标识符/健康/生物识别等子类（参 [[dataguidance]]、[[chinabriefing]]）。</p>`,
+  diff:`定义内核一致（可识别性 + 排除匿名化）。主要差异是<b>颗粒度</b>：GDPR 细化了健康/生物识别/基因/在线标识符等概念，PIPL 未逐一定义，留待标准与实务填补；术语不照搬 controller/processor。`,
+  refs:{primary:["gdpr","pipl","civil"],secondary:["dataguidance","chinabriefing"]}
+ },
+ {
+  id:"scope", num:"Ⅲ", zh:"适用范围（属地与域外）", en:"Territorial & extraterritorial scope", star:false,
+  intro:"谁会被「管到」——含境外企业。",
+  summary:`两法都有<b>域外效力</b>。GDPR 以「设立地」+ 向欧盟境内数据主体提供商品服务/监测其行为为触发（[[gdpr|Art.3]]）；PIPL 以「境内处理」为基础，并在向境内自然人提供产品服务、分析评估其行为等情形下适用于境外处理（[[pipl|§3]]）。两者都可能要求境外企业设代表/机构（[[gdpr|Art.27]]；[[pipl|§53]]）。DLA Piper 指出：原则相似，但「落到实践差异很大」（参 [[bloomberg]]）。`,
+  eu:`<p>[[gdpr|Art.3]]：(1) 在欧盟设有机构的处理活动；(2) 虽无设立但向欧盟境内数据主体提供商品/服务，或监测其在欧盟内的行为。</p>
+      <p>无设立的境外控制者通常须指定<b>欧盟代表</b>（[[gdpr|Art.27]]，低风险小规模可豁免）。</p>`,
+  cn:`<p>[[pipl|§3]]：境内处理自然人个人信息适用本法；境外处理境内自然人个人信息，若 (一) 以向境内自然人提供产品/服务为目的、(二) 分析评估境内自然人行为、(三) 法律行政法规规定的其他情形，<b>也适用</b>。</p>
+      <p>境外处理者应在境内设立专门机构或指定代表（[[pipl|§53]]）。[[ndsmr|《条例》]] 亦延伸适用于符合 §3 情形的境外活动。</p>`,
+  diff:`域外效力的<b>思路相似</b>，但 GDPR 以「establishment（设立地）」为重要连接点，PIPL 以「境内处理 / 面向境内个人」为核心；代表/机构义务都存在。`,
+  refs:{primary:["gdpr","pipl","ndsmr"],secondary:["bloomberg","chinabriefing"]}
+ },
+ {
+  id:"basis", num:"Ⅳ", zh:"合法性基础", en:"Lawful bases for processing", star:true,
+  intro:"最根本的结构性差异：有没有「正当利益」。",
+  summary:`<b>这是中欧最根本的结构性差异。</b>GDPR [[gdpr|Art.6(1)]] 列六项合法性基础，其中 <b>(f)「正当利益」</b>灵活而常用，可经三步测试支撑直接营销、反欺诈、IT 安全等处理（[[edpb_li|EDPB 指南 1/2024]]；[[knltb|KNLTB]]）。而中国 [[pipl|PIPL §13]] 列七项法定情形，<b>没有 GDPR 式的一般性「正当利益 + 利益衡量」基础</b>。多家律所与权威对照（[[dataguidance]]、[[chinabriefing]]、[[bloomberg]]）均确认这一点。`,
+  eu:`<p>[[gdpr|Art.6(1)]] 六项基础（满足其一即合法）：(a) 同意；(b) 合同必需；(c) 法定义务；(d) 重大利益；(e) 公共任务/官方权力；<b>(f) 正当利益</b>。</p>
+      <p>(f) 的<b>三步测试</b>（[[edpb_li|EDPB 指南 1/2024]]，软法）：① 存在正当利益；② 处理对该利益<b>必要</b>；③ 不被数据主体的利益、权利与自由<b>所压倒</b>。涉及<b>儿童</b>时其利益往往占优。</p>
+      <p>[[knltb|KNLTB(C-621/22)]]：纯商业利益可构成正当利益，但仍须逐步论证、记录（LIA）。</p>`,
+  cn:`<p>[[pipl|§13]] 七项法定情形：(一) 取得个人同意；(二) 订立/履行合同所必需，或按依法制定的劳动规章/集体合同实施人力资源管理所必需；(三) 履行法定职责或法定义务所必需；(四) 应对突发公共卫生事件，或紧急情况下保护自然人生命健康/财产安全所必需；(五) 为公共利益实施新闻报道、舆论监督等，在合理范围内处理；(六) 在合理范围内处理<b>已合法公开</b>的个人信息；(七) 法律、行政法规规定的其他情形。</p>
+      <p>注意：<b>不能</b>说「中国企业不能基于任何利益处理个人信息」。准确表述是——<b>中国法没有 GDPR Art.6(1)(f) 式的一般性「正当利益 + 平衡测试」基础</b>；企业通常须落入 §13 列明情形，尤以同意、合同必需、法定义务、人力资源管理、已公开信息的合理处理为主。</p>`,
+  diff:`<b>★ 核心分歧：</b>GDPR 有可经三步测试灵活援用的「正当利益」基础；PIPL 的七项情形里<b>没有</b>这一一般性基础。因此你研究的 [[edpb_li|EDPB 正当利益指南]] 在中国法上<b>无直接对应落点</b>。（注：[[omnibus|Digital Omnibus 提案]] 拟为 AI 处理新增一类正当利益基础，但<b>仍是提案、尚未生效</b>，参 [[covington]]。）`,
+  refs:{primary:["gdpr","pipl","edpb_li","knltb","omnibus"],secondary:["dataguidance","chinabriefing","bloomberg","hl_li","covington"]}
+ },
+ {
+  id:"consent", num:"Ⅴ", zh:"同意机制", en:"Consent mechanisms", star:true,
+  intro:"中国独有的「单独同意」。",
+  summary:`两法的同意都要求自愿、知情、明确，且可撤回（[[gdpr|Art.7]]；[[pipl|§14–15]]）。GDPR 区分一般 consent 与处理特殊类别时的 explicit consent（[[gdpr|Art.9(2)(a)]]）。中国额外叠加了<b>「单独同意」</b>机制：处理敏感个人信息、向第三方提供、公开、跨境等多个场景，须就该特定处理<b>逐项、专门</b>取得同意（[[pipl|§23、§25、§29、§39]]），刚性与颗粒度高于 GDPR（参 [[dataguidance]]）。`,
+  eu:`<p>[[gdpr|Art.4(11)/Art.7]]：同意须自由、具体、知情、明确（不得默认勾选）；须易于撤回；处理目的变更需重新取得。</p>
+      <p>处理 Art.9 特殊类别数据通常需 <b>explicit consent</b>（[[gdpr|Art.9(2)(a)]]）。</p>`,
+  cn:`<p>[[pipl|§14]]：同意应在充分知情前提下自愿、明确作出；重要事项变更应重新取得。[[pipl|§15]]：个人有权撤回同意。</p>
+      <p><b>单独同意（PIPL 特色）：</b>向第三方<b>提供</b>个人信息（[[pipl|§23]]）、<b>公开</b>个人信息（[[pipl|§25]]）、处理<b>敏感</b>个人信息（[[pipl|§29]]，法律行政法规要求书面同意的从其规定）、个人信息<b>跨境</b>提供（[[pipl|§39]]）——均须就该特定处理单独取得同意。</p>`,
+  diff:`GDPR 是 consent / explicit consent 两档；中国在其上叠加<b>「单独同意」</b>：敏感、对外提供、公开、跨境等需逐项授权。同一业务下中国的同意颗粒度通常更细。`,
+  refs:{primary:["gdpr","pipl"],secondary:["dataguidance","bloomberg"]}
+ },
+ {
+  id:"sensitive", num:"Ⅵ", zh:"敏感 / 特殊类别数据", en:"Sensitive / special-category data", star:false,
+  intro:"封闭列举 vs 开放式危害后果。",
+  summary:`GDPR [[gdpr|Art.9]] 采<b>封闭式类型列举</b>（种族、政治观点、宗教、工会、基因、生物识别、健康、性生活/性取向），原则禁止处理、除非落入豁免。中国 [[pipl|§28]] 采<b>开放式「危害后果」定义</b>：一旦泄露或非法使用<b>容易导致人格尊严受侵害或人身财产安全受危害</b>的即属敏感，并明确包含生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹，以及<b>不满14周岁未成年人</b>的信息。多份对照（[[chinabriefing]]、[[dataguidance]]）指出 PIPL 敏感范围更宽。`,
+  eu:`<p>[[gdpr|Art.9(1)]] 封闭清单 + 原则禁止；[[gdpr|Art.9(2)]] 列十类豁免（明示同意、雇佣/社保、重大利益、公共健康等）。</p>`,
+  cn:`<p>[[pipl|§28]] 定义＝泄露或非法使用易致人格尊严受侵害或人身/财产安全受危害的个人信息，含生物识别、宗教信仰、特定身份、医疗健康、<b>金融账户</b>、<b>行踪轨迹</b>，及不满14周岁未成年人信息。</p>
+      <p>处理敏感个人信息需：特定目的 + 充分必要性 + 严格保护措施、<b>单独同意</b>（[[pipl|§29]]）、事前告知必要性与影响（[[pipl|§30]]）；处理不满14周岁未成年人信息须取得监护人同意并制定专门规则（[[pipl|§31]]）。操作可参 [[gbt35273|GB/T 35273]]。</p>`,
+  diff:`GDPR＝<b>封闭列举</b>；中国＝<b>开放式危害后果</b>定义，范围更宽（尤其 GDPR 未单列的<b>金融账户、行踪轨迹</b>），且对<b>未成年人</b>保护门槛更高。`,
+  refs:{primary:["gdpr","pipl","gbt35273"],secondary:["chinabriefing","dataguidance"]}
+ },
+ {
+  id:"rights", num:"Ⅶ", zh:"数据主体 / 个人权利", en:"Data-subject rights", star:false,
+  intro:"权利清单高度重合，细节有别。",
+  summary:`两法的权利清单高度重合：知情、访问/复制、更正、删除、限制/反对、可携、自动化决策相关权利（[[gdpr|Art.12–22]]；[[pipl|§44–50]]；[[civil|民法典 §1037]]）。差异主要在自动化决策与「被遗忘权」的措辞与范围：GDPR Art.17 删除权（被遗忘权）较成体系；PIPL §47 列举删除情形。两者都对自动化决策设透明与公平要求（[[gdpr|Art.22]]；[[pipl|§24]]）。`,
+  eu:`<p>[[gdpr|Art.12–22]]：知情（13/14）、访问（15）、更正（16）、删除/被遗忘（17）、限制（18）、可携（20）、反对（21）、不受纯自动化决策约束（22）。控制者一般须在<b>一个月</b>内回应。</p>`,
+  cn:`<p>[[pipl|§44–50]]：知情决定权（§44）、查阅复制 + <b>可携</b>（§45）、更正补充（§46）、删除（§47 列举情形）、解释说明规则（§48）；死者近亲属可行使相关权利（§49）；处理者须建立便捷的权利行使机制（§50）。</p>
+      <p>[[pipl|§24]]：自动化决策须保证透明度与结果公平，不得在交易条件上不合理差别待遇（针对「大数据杀熟」），并允许个人拒绝仅依自动化决策。[[civil|民法典 §1037]] 另规定查阅/复制、异议更正、删除等民事权利。</p>`,
+  diff:`权利<b>清单几乎一致</b>。细节差异：GDPR 的「被遗忘权（Art.17）」体系化程度更高；PIPL 以列举式规定删除情形，并特别针对自动化定价差别待遇（杀熟）作出回应。`,
+  refs:{primary:["gdpr","pipl","civil"],secondary:["dataguidance"]}
+ },
+ {
+  id:"transfer", num:"Ⅷ", zh:"跨境传输", en:"Cross-border data transfer", star:true,
+  intro:"两套截然不同的出境路径。",
+  summary:`欧盟：原则上数据可在域内自由流动；出境（第三国）须有<b>充分性认定</b>、或 <b>SCC/BCR</b> 等适当保障，且 [[schrems2|Schrems II]] 要求逐案做<b>传输影响评估（TIA）</b>。中国：[[pipl|§38–39]] 设三轨——<b>安全评估 / 标准合同（SCC）/ 保护认证</b>，多含政府前置审核 + <b>单独同意</b>；CIIO 及达量处理者须<b>境内存储</b>（[[pipl|§40]]）。[[cbdf|《促进和规范数据跨境流动规定》]] 设豁免情形与自贸区负面清单。注意：关于「申报量大幅下降/覆盖N个领域」的具体数字坊间说法不一，<b>请以网信办公开材料为准</b>（[[neglist]]、[[cac_qa]]）。`,
+  eu:`<p>[[gdpr|Ch.V (Art.44–49)]]：充分性认定（Art.45）、适当保障如 <b>SCC/BCR</b>（Art.46–47）、特定减损情形（Art.49）。</p>
+      <p>[[schrems2|Schrems II(C-311/18)]]：废止 Privacy Shield；用 SCC 须评估接收国法律并采补充措施（<b>TIA</b>）。原则上<b>不强制本地化</b>。</p>`,
+  cn:`<p>[[pipl|§38]] 三条路径之一：① 通过网信办<b>安全评估</b>；② 经专业机构<b>个人信息保护认证</b>；③ 与境外接收方订立<b>标准合同（SCC）</b>；或符合法律/网信办规定的其他条件。[[pipl|§39]]：跨境须事前告知并取得<b>单独同意</b>。[[pipl|§40]]：CIIO 及处理达国家网信部门规定数量者，个人信息境内存储，确需出境的应通过安全评估。</p>
+      <p>[[cbdf|《促进和规范数据跨境流动规定》(2024)]] 设豁免，例如：为订立/履行合同所必需（跨境购物、寄递、支付、开户、机票酒店预订、签证等）、按劳动规章实施跨境人力资源管理、紧急情况下保护生命健康财产，以及<b>非 CIIO 自当年1月1日起累计向境外提供不满10万人个人信息</b>（非敏感）等情形；并允许自贸区制定<b>负面清单</b>，清单外数据出境免予三类手续（[[neglist]]、[[allbright]]）。必要性等口径见 [[cac_qa]]、[[cac_qa2]]、[[glo]]。</p>`,
+  diff:`<b>★ 核心分歧：</b>欧盟＝「充分性 + SCC/BCR + TIA」，企业自评为主、原则不强制本地化；中国＝「评估/SCC/认证」三轨，<b>政府前置 + 单独同意 + 部分本地化</b>。GDPR 用 SCC 不需逐一个人同意，PIPL 跨境通常仍需单独同意。`,
+  refs:{primary:["gdpr","schrems2","pipl","cbdf","neglist","cac_qa","cac_qa2"],secondary:["allbright","glo","dataguidance"]}
+ },
+ {
+  id:"account", num:"Ⅸ", zh:"合规义务与问责", en:"Accountability obligations", star:false,
+  intro:"DPO/个保负责人、影响评估、记录、审计、泄露通知。",
+  summary:`两法都要求设数据保护负责人（一定情形）、做影响评估、保存处理记录、报告泄露（[[gdpr|Art.30/33–39]]；[[pipl|§51–58]]）。差异：GDPR Art.30 要求几乎所有控制者保存处理记录，PIPL §55 仅在处理敏感信息、对外提供、公开、跨境等情形要求做<b>个人信息保护影响评估（PIA）</b>并记录。中国还要求<b>定期合规审计</b>（[[pipl|§54]]、[[ndsmr|《条例》]]），并按处理规模设差异化义务。`,
+  eu:`<p>[[gdpr|Art.30]] 处理记录（广泛）；[[gdpr|Art.35]] 高风险须 DPIA；[[gdpr|Art.37–39]] 一定情形设 <b>DPO</b>；[[gdpr|Art.25]] 设计与默认保护；[[gdpr|Art.32]] 与风险相适应的安全措施。</p>`,
+  cn:`<p>[[pipl|§51]] 安全保障义务；[[pipl|§52]] 达量处理者设<b>个人信息保护负责人（PIPO）</b>；[[pipl|§54]] <b>定期合规审计</b>；[[pipl|§55–56]] 敏感/对外提供/公开/跨境/自动化决策等须事前做 <b>PIA</b> 并留存（≥3年）；[[pipl|§57]] 泄露应急。</p>
+      <p>[[ndsmr|《条例》]] 进一步细化分级义务、平台责任与合规审计要求；操作层面常参 [[gbt35273|GB/T 35273]]。注意安全标准措辞不同：GDPR 强调「与风险相适应」，中国强调「符合法律法规规定」——满足中国法不当然满足 GDPR Art.32（参实务解读）。</p>`,
+  diff:`义务种类相近。差异在<b>记录范围</b>（GDPR Art.30 普遍要求，PIPL §55 限于特定高风险情形）与<b>合规审计</b>（中国明确要求定期审计）。安全标准的措辞与基准不同。`,
+  refs:{primary:["gdpr","pipl","ndsmr","gbt35273"],secondary:["dataguidance","bloomberg"]}
+ },
+ {
+  id:"enforce", num:"Ⅹ", zh:"监管与执法", en:"Regulators & enforcement", star:false,
+  intro:"独立 DPA + 一站式 vs 网信办统筹 + 公益诉讼。",
+  summary:`欧盟：各成员国设<b>独立监管机构（DPA）</b>，跨境案件适用「一站式机制」（主导监管机构），[[gdpr|Art.51–76]]，并由 EDPB 统一口径。中国：网信办（CAC）统筹协调、相关主管部门按职责分工监管（[[pipl|§60]]），并设有<b>检察机关/法定消费者组织提起公益诉讼</b>（[[pipl|§70]]）这一中国特色机制。DLA Piper/Hogan Lovells 指 CAC 为主要监管者（参 [[bloomberg]]）。`,
+  eu:`<p>[[gdpr|Art.51–59]] 独立 DPA；[[gdpr|Art.60–63]] 一致性与合作（<b>one-stop-shop</b>）；[[gdpr|Art.68–76]] <b>EDPB</b>。监管机构享有调查与纠正权力（含罚款）。</p>`,
+  cn:`<p>[[pipl|§60]]：国家网信部门统筹协调，国务院有关部门在各自职责范围内负责保护与监管；县级以上地方有关部门依职责监管。[[pipl|§61–63]] 监管职责与调查措施；[[pipl|§64]] 约谈/合规审计要求。</p>
+      <p>[[pipl|§70]]：处理者违法侵害众多个人权益的，<b>检察院、法定消费者组织及网信部门确定的组织</b>可依法提起<b>公益诉讼</b>。</p>`,
+  diff:`欧盟＝<b>独立 DPA + 一站式 + EDPB</b>；中国＝<b>网信办统筹 + 部门分工</b>，并独有<b>公益诉讼</b>路径。`,
+  refs:{primary:["gdpr","pipl"],secondary:["bloomberg"]}
+ },
+ {
+  id:"penalty", num:"Ⅺ", zh:"法律责任", en:"Penalties & liability", star:false,
+  intro:"罚则量级与「罚到人」。",
+  summary:`GDPR [[gdpr|Art.83]] 行政罚款两档：最高 <b>€2000万 或全球年营业额 4%</b>（取高者），下档 €1000万/2%。中国 [[pipl|§66]]：一般违法可处≤¥100万并罚责任人；<b>情节严重</b>者≤<b>¥5000万 或上一年度营业额 5%</b>，并可责令停业、吊销许可/执照；对直接责任人员处¥10万–100万，并可<b>禁止其在一定期限内担任董监高或个人信息保护负责人</b>。中国罚则的「罚到自然人 + 禁业」特征更突出。`,
+  eu:`<p>[[gdpr|Art.83(5)]] 高档：≤ €2000万 或上一财年全球总营业额 4%（取高者）；[[gdpr|Art.83(4)]] 低档：≤ €1000万 或 2%。设定考量因素见 Art.83(2)。</p>`,
+  cn:`<p>[[pipl|§66]]：违法处理或未尽义务 → 责令改正、警告、没收违法所得；拒不改正可处≤¥100万，责任人员¥1万–10万。<b>情节严重</b> → 由省级以上网信部门责令改正、没收违法所得，并处≤¥5000万或上一年度营业额5%，可责令暂停/终止业务、吊销许可或营业执照；责任人员¥10万–100万，并可决定<b>禁止其一定期限内担任董监高/个人信息保护负责人</b>。另可记入信用档案。</p>`,
+  diff:`量级相当（4% vs 5%）。差异在计算基数（GDPR 明确「全球」营业额，PIPL 表述为「上一年度营业额」）与<b>对个人的罚款 + 禁业</b>——中国对责任自然人的威慑更直接。`,
+  refs:{primary:["gdpr","pipl"],secondary:["bloomberg","dataguidance"]}
+ },
+ {
+  id:"data-econ", num:"Ⅻ", zh:"非个人数据 · 数据要素 · 出口管制", en:"Non-personal data, data economy & export control", star:true,
+  intro:"超出「个人信息」之外：数据流通 + 出口管制对「相关数据」的约束。",
+  summary:`个人信息之外，两边都在规制更广的数据。欧盟 [[dataact|《数据法案》]] 规范<b>联网产品/IoT 数据获取、B2B 共享、云切换与互操作、B2G 获取</b>，并防止第三国政府非法获取非个人数据；个人数据部分仍以 GDPR 优先。中国侧除 [[dsl|数据安全法]]（分类分级/重要数据）+「数据二十条」+ [[ndsmr|《网络数据安全管理条例》]] 外，还有一条常被忽视的链路：<b>出口管制把「相关数据」纳入管控</b>——禁止/限制出口的货物、技术、服务<b>及相关数据</b>不得违规出境，且<b>跨境派遣技术人员、提供技术指导、安排境外培训等「视同出口/转移」</b>同样受限（[[ftl]]、[[techcat]]、[[techexp_qa]]；分析见 [[zl_techexp]]、[[zl_export]]）。`,
+  eu:`<p>[[dataact|《数据法案》(Reg. 2023/2854)]]（核心条款 2025-09-12 起适用）：用户有权获取并共享其使用联网产品所生成的数据；B2B 数据共享须 FRAND；强化<b>云服务切换与互操作</b>；公共机构在<b>例外需要</b>时可获取数据（B2G）；并防止第三国政府对非个人数据的非法获取/转移。个人数据与 GDPR 冲突时<b>以 GDPR 为准</b>。</p>`,
+  cn:`<p><b>数据要素：</b>[[dsl|数据安全法]] 确立数据分类分级与重要数据制度；中央「数据二十条」推动数据要素市场；[[ndsmr|《条例》]] 细化重要数据、平台义务与跨境管理。</p>
+      <p><b>出口管制 × 数据（用户特别关注）：</b>投资者开展对外投资活动，<b>不得出口、使用国家禁止出口</b>的货物、技术、服务<b>及相关数据</b>，或<b>未经许可出口/使用国家限制出口</b>的货物、技术、服务及相关数据；并<b>不得</b>以跨境派遣技术人员、组织人员赴境外工作、跨境提供技术指导、安排人员跨境培训等方式，向其他国家（地区）<b>转移</b>国家禁止出口、或未经许可的国家限制出口的货物、技术、服务及相关数据。其制度依托 [[ftl|对外贸易法]]、技术进出口管理条例与 [[techcat|禁止/限制出口技术目录]]（[[techexp_qa]]）；AI 时代「技术与数据高度耦合」，即便技术本身不在目录，数据跨境仍可能独立构成合规风险（[[zl_techexp]]、[[zl_export]]）。<br><span class="lvl lvl-soft" style="margin-top:6px">说明</span> 上述对外投资合规表述的<b>具体条文出处请以商务部正式发布文本为准</b>；本页据公开资料将其归入出口管制/对外投资框架，链接指向已核验的上位法与目录。</p>`,
+  diff:`<b>★ 视角差异：</b>欧盟《数据法案》关注<b>数据的流通与可携、打破锁定</b>（赋权用户/促竞争）；中国在数据要素之外，把数据接入<b>出口管制与国家安全</b>视角——「相关数据」与「视同出口（经人员/技术指导/培训转移）」都可能受限。出海与对外投资场景须同时过<b>数据出境</b>与<b>出口管制</b>两道关。`,
+  refs:{primary:["dataact","dsl","ndsmr","ftl","techcat","techexp_qa"],secondary:["zl_techexp","zl_export"]}
+ },
+ {
+  id:"latest", num:"❖", zh:"最新动态（含未生效提案）", en:"Latest developments (incl. proposals not yet in force)", star:false,
+  intro:"哪些已生效、哪些只是提案——务必区分。",
+  summary:`<b>务必区分效力：</b>① [[edpb_li|EDPB 指南 1/2024]]（正当利益）——征求意见稿 2024-10-08、咨询至 2024-11-20，<b>最终版尚未正式通过</b>（官方页面仍为咨询版本），属软法。② [[dataact|《数据法案》]]——核心条款 <b>2025-09-12 已开始适用</b>（云互操作 2026-09-12）。③ [[omnibus|Digital Omnibus]]——欧盟委员会 <b>2025-11-19 的提案</b>，待议会与理事会审议，<b>尚未生效</b>（[[reedsmith]]、[[covington]]、[[iapp]]）。④ 中国：[[ndsmr|《网络数据安全管理条例》]] 2025-01-01 施行；[[cbdf|跨境流动规定]] 与负面清单持续放宽（[[neglist]]）；[[ftl|对外贸易法]] 2025 修订、<b>2026-03-01 施行</b>，纳入数字贸易。`,
+  eu:`<p><b>软法（生效但非强制）：</b>[[edpb_li|EDPB 指南 1/2024]] 仍处最终通过阶段；不要写成「2025 已定稿」。</p>
+      <p><b>已适用：</b>[[dataact|《数据法案》]] 核心条款 2025-09-12 起适用。</p>
+      <p><b>提案（未生效）：</b>[[omnibus|Digital Omnibus]]（2025-11-19）拟修订 GDPR（澄清个人数据定义、协调 DPIA、统一泄露报告口径、cookie 改革，并拟为 AI 处理新增正当利益类基础）、ePrivacy、NIS2、数据法案——<b>须经欧洲议会 + 理事会三方协商，目前不能作为现行法引用</b>（[[omnibus_faq]]、[[reedsmith]]、[[covington]]、[[iapp]]）。</p>`,
+  cn:`<p><b>已生效：</b>[[ndsmr|《网络数据安全管理条例》]]（2025-01-01）。</p>
+      <p><b>持续放宽/更新：</b>[[cbdf|《促进和规范数据跨境流动规定》]] 与各自贸区 [[neglist|负面清单]]；网信办政策问答（[[cac_qa]]、[[cac_qa2]]）。</p>
+      <p><b>即将施行：</b>[[ftl|对外贸易法（2025修订）]] 自 <b>2026-03-01</b> 施行，首次纳入数字贸易并扩展责任主体；配合 [[techcat|出口管制技术目录]] 动态调整。</p>`,
+  diff:`引用红线：[[omnibus|Digital Omnibus]] 是<b>提案</b>、[[edpb_li|EDPB 指南]] 是<b>软法</b>、[[ftl|新对外贸易法]] 2026-03-01 才施行——给老师/面试官/律所看时，务必标明效力状态，勿与 [[gdpr|GDPR]]、[[pipl|PIPL]] 等现行硬法并列等同。`,
+  refs:{primary:["edpb_li","dataact","omnibus","omnibus_faq","ndsmr","cbdf","neglist","cac_qa","cac_qa2","ftl","techcat"],secondary:["reedsmith","covington","iapp"]}
+ }
+];
+
+const navList=document.getElementById('navList');
+const topicHost=document.getElementById('topicHost');
+const ovCards=document.getElementById('ovCards');
+
+function buildNav(){
+  let h=`<li><a data-go="overview" class="active"><span class="nnum">·</span><span>关键分歧总览</span></a></li>`;
+  TOPICS.forEach(t=>{
+    h+=`<li><a data-go="${t.id}" data-star="${t.star}"><span class="nnum">${t.num}</span><span>${t.zh}${t.star?' <span class="star-dot">★</span>':''}</span></a></li>`;
+  });
+  h+=`<li><a data-go="sources"><span class="nnum">§</span><span>来源索引</span></a></li>`;
+  navList.innerHTML=h;
+  navList.querySelectorAll('a[data-go]').forEach(a=>a.addEventListener('click',()=>go(a.dataset.go)));
+}
+
+function buildOverviewCards(){
+  const stars=TOPICS.filter(t=>t.star);
+  ovCards.innerHTML=stars.map(t=>`
+    <div class="ov-card" data-go="${t.id}">
+      <h4>${t.num} · ${t.zh} <span class="star" style="color:var(--gold)">★</span></h4>
+      <p>${stripLinks(t.diff)}</p>
+    </div>`).join('');
+  ovCards.querySelectorAll('.ov-card').forEach(c=>c.addEventListener('click',()=>go(c.dataset.go)));
+}
+function stripLinks(s){
+  return s.replace(/\[\[([a-z0-9_]+)(?:\|([^\]]+))?\]\]/g,(m,id,lab)=> lab || (SRC[id]?SRC[id].label:id))
+          .replace(/<[^>]+>/g,'');
+}
+
+function buildTopics(){
+  topicHost.innerHTML=TOPICS.map(t=>`
+   <section class="topic" id="${t.id}" data-key="${t.star?1:0}">
+     <div class="t-head">
+       <div class="t-num">${t.num} · ${t.en.toUpperCase()}</div>
+       <div class="t-zh serif">${t.zh}${t.star?' <span style="color:var(--gold)">★</span>':''}</div>
+       <div class="t-en">${t.en}</div>
+       <div class="t-intro">${t.intro}</div>
+     </div>
+     <div class="summary">
+       <div class="lbl">结论速览 · In brief</div>
+       <p>${linkify(t.summary)}</p>
+     </div>
+     <div class="cols detail-only">
+       <div class="col eu"><div class="ch">欧盟 EU <span class="flag">European Union</span></div><div class="cbody">${linkify(t.eu)}</div></div>
+       <div class="col cn"><div class="ch">中国 China <span class="flag">People's Republic of China</span></div><div class="cbody">${linkify(t.cn)}</div></div>
+     </div>
+     <div class="diff">
+       <div class="dh">${t.star?'<span class="star-tag">★ 关键分歧</span>':'⚖'} 核心差异</div>
+       <p>${linkify(t.diff)}</p>
+     </div>
+     <div class="refs">
+       <div class="rh">本节依据 · Sources for this section</div>
+       ${refBlock(t.refs)}
+     </div>
+   </section>`).join('');
+}
+function refBlock(refs){
+  let h='';
+  if(refs.primary&&refs.primary.length){
+    h+=`<div class="rgroup"><span class="rglbl">一手来源</span>${refs.primary.map(id=>chip(id)).join('')}</div>`;
+  }
+  if(refs.secondary&&refs.secondary.length){
+    h+=`<div class="rgroup"><span class="rglbl">二手参考</span>${refs.secondary.map(id=>chip(id)).join('')}</div>`;
+  }
+  return h;
+}
+
+const srcGrid=document.getElementById('srcGrid');
+function buildSources(filter='all'){
+  const entries=Object.entries(SRC).filter(([id,s])=>{
+    if(filter==='all')return true;
+    if(filter==='2nd')return s.tier==='secondary';
+    return s.type===filter && s.tier!=='secondary';
+  });
+  srcGrid.innerHTML=entries.map(([id,s])=>{
+    const tcls=s.tier==='secondary'?'2nd':s.type;
+    const badge=`<span class="lvl lvl-${s.type}">${TYPE_META[s.type].zh}</span>`;
+    const tier=s.tier==='secondary'?' · 二手参考':' · 一手依据';
+    const open = s.url
+      ? `<a class="open" href="${s.url}" target="_blank" rel="noopener">打开 ↗</a>`
+      : `<a class="open nolink" title="无固定官方链接，请于国家标准全文公开系统检索">需检索</a>`;
+    return `<div class="srcrow" data-type="${tcls}">
+      <div class="meta">
+        <div class="snm">${s.label}</div>
+        <div class="sdesc">${s.desc}</div>
+        <div class="sdate">${badge} &nbsp; ${s.jur!=='—'?s.jur+' · ':''}${s.date}${tier}</div>
+      </div>${open}</div>`;
+  }).join('');
+}
+document.getElementById('srcFilter').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  document.querySelectorAll('#srcFilter button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); buildSources(b.dataset.f);
+});
+
+function go(id){
+  document.getElementById('searchResults').style.display='none';
+  document.querySelectorAll('section.topic').forEach(s=>s.classList.remove('show'));
+  const el=document.getElementById(id);
+  if(el)el.classList.add('show');
+  document.querySelectorAll('#navList a').forEach(a=>a.classList.toggle('active',a.dataset.go===id));
+  document.getElementById('legendBox').style.display = (id==='overview')?'block':'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+window.go=go;
+
+document.getElementById('modeSeg').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.body.classList.toggle('brief', b.dataset.mode==='brief');
+});
+
+const diffToggle=document.getElementById('diffToggle');
+let onlyDiff=false;
+diffToggle.addEventListener('click',()=>{
+  onlyDiff=!onlyDiff;
+  diffToggle.classList.toggle('on',onlyDiff);
+  navList.querySelectorAll('a[data-go]').forEach(a=>{
+    const star=a.dataset.go!=='overview'&&a.dataset.go!=='sources' && TOPICS.find(t=>t.id===a.dataset.go)?.star===true;
+    const isNav=a.dataset.go!=='overview'&&a.dataset.go!=='sources';
+    a.parentElement.style.display = (onlyDiff && isNav && !star) ? 'none':'';
+  });
+  if(onlyDiff) go(TOPICS.find(t=>t.star)?.id || 'basis');
+});
+
+const searchInput=document.getElementById('searchInput');
+const searchClear=document.getElementById('searchClear');
+const searchResults=document.getElementById('searchResults');
+
+function plain(t){return stripLinks(t);}
+function buildSearchCorpus(){
+  return TOPICS.map(t=>({
+    id:t.id, num:t.num, zh:t.zh, en:t.en,
+    text:[t.zh,t.en,t.intro,plain(t.summary),plain(t.eu),plain(t.cn),plain(t.diff)].join('  ')
+  }));
+}
+let corpus=null;
+function escapeReg(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function highlight(text,q){
+  const re=new RegExp(escapeReg(q),'ig');
+  return text.replace(re,m=>`<mark>${m}</mark>`);
+}
+function snippet(text,q){
+  const i=text.toLowerCase().indexOf(q.toLowerCase());
+  if(i<0)return highlight(text.slice(0,150),q)+'…';
+  const start=Math.max(0,i-50), end=Math.min(text.length,i+q.length+90);
+  return (start>0?'…':'')+highlight(text.slice(start,end),q)+(end<text.length?'…':'');
+}
+let searchTimer=null;
+searchInput.addEventListener('input',()=>{
+  searchClear.style.display=searchInput.value?'block':'none';
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(runSearch,160);
+});
+searchClear.addEventListener('click',()=>{
+  searchInput.value=''; searchClear.style.display='none'; runSearch();
+});
+function runSearch(){
+  const q=searchInput.value.trim();
+  if(!corpus)corpus=buildSearchCorpus();
+  if(!q){ searchResults.style.display='none'; if(!document.querySelector('.topic.show'))go('overview'); return; }
+  document.querySelectorAll('section.topic').forEach(s=>s.classList.remove('show'));
+  document.getElementById('legendBox').style.display='none';
+  const hits=corpus.filter(c=>c.text.toLowerCase().includes(q.toLowerCase()));
+  if(!hits.length){
+    searchResults.innerHTML=`<div class="sr-head">检索「${q.replace(/</g,'&lt;')}」</div>
+      <div class="sr-empty">未找到匹配内容。可尝试更短的关键词（如「跨境」「正当利益」「§28」「Art. 9」），或检查拼写。</div>`;
+  }else{
+    searchResults.innerHTML=`<div class="sr-head">检索「${q.replace(/</g,'&lt;')}」 — 命中 ${hits.length} 个维度：</div>`+
+      hits.map(h=>`<button class="sr-item" data-go="${h.id}">
+        <div><span class="sr-num">${h.num}</span> <span class="sr-t">${highlight(h.zh,q)}</span></div>
+        <div class="sr-snip">${snippet(h.text,q)}</div>
+      </button>`).join('');
+    searchResults.querySelectorAll('.sr-item').forEach(b=>b.addEventListener('click',()=>{
+      searchInput.value=''; searchClear.style.display='none'; go(b.dataset.go);
+    }));
+  }
+  searchResults.style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+const liveBtn=document.getElementById('liveBtn');
+const liveStatus=document.getElementById('liveStatus');
+const liveResults=document.getElementById('liveResults');
+document.getElementById('srcBtn').addEventListener('click',()=>go('sources'));
+
+const TRACKED=[
+  {id:"EDPB Guidelines 1/2024 (legitimate interest, Art.6(1)(f))",known:"2024-10-08 draft for consultation; consultation closed 2024-11-20; final version not yet formally adopted (soft law)"},
+  {id:"EU Digital Omnibus (proposal amending GDPR/ePrivacy/NIS2/Data Act)",known:"European Commission proposal of 2025-11-19; pending Parliament & Council; NOT in force"},
+  {id:"EU Data Act (Reg. 2023/2854) application milestones",known:"core provisions applicable from 2025-09-12; cloud interoperability 2026-09-12"},
+  {id:"China Foreign Trade Law 2025 revision (对外贸易法) entry into force",known:"revised end-2025; effective 2026-03-01; covers digital trade"},
+  {id:"China cross-border data flow rules / FTZ negative lists latest changes",known:"《促进和规范数据跨境流动规定》2024-03-22 plus evolving FTZ negative lists & CAC policy Q&A"}
+];
+
+liveBtn.addEventListener('click',async()=>{
+  liveBtn.disabled=true;
+  liveStatus.classList.remove('err');
+  liveStatus.innerHTML='<span class="spin"></span> 正在联网核验各事项最新状态…（仅在支持联网的客户端可用）';
+  liveResults.style.display='none';
+
+  const prompt =
+`You are verifying the CURRENT legal status (as of today) of these data-protection / data items. For EACH item, do a quick check and state whether the "known status" below is still accurate, or what changed.
+Items:
+${TRACKED.map((t,i)=>`${i+1}. ${t.id}\n   Known status (as of mid-2026): ${t.known}`).join('\n')}
+
+Respond with ONLY a JSON array, no markdown, no prose. Each element:
+{"item": <short name>, "current": "in_force" | "proposal" | "soft_law" | "applicable" | "changed" | "unchanged", "note": "<one concise sentence, in Simplified Chinese, on the latest status / any change>"}`;
+
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",
+        max_tokens:1000,
+        messages:[{role:"user",content:prompt}],
+        tools:[{type:"web_search_20250305",name:"web_search"}]
+      })
+    });
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const data=await res.json();
+    const text=(data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
+    let json=text.replace(/```json|```/g,'').trim();
+    const a=json.indexOf('['), b=json.lastIndexOf(']');
+    if(a>=0&&b>=0) json=json.slice(a,b+1);
+    const arr=JSON.parse(json);
+    const map={in_force:["现行有效","hard"],applicable:["已适用","hard"],soft_law:["软法","soft"],proposal:["提案·未生效","prop"],changed:["有更新","reg"],unchanged:["无变化","reg"]};
+    liveResults.innerHTML=arr.map(r=>{
+      const m=map[r.current]||["—","reg"];
+      return `<div class="lr"><span class="lvl lvl-${m[1]}">${m[0]}</span> <span class="nm">${(r.item||'').replace(/</g,'&lt;')}</span><br>${(r.note||'').replace(/</g,'&lt;')}</div>`;
+    }).join('');
+    liveResults.style.display='block';
+    const now=new Date().toLocaleString('zh-CN');
+    liveStatus.innerHTML='✓ 已于 '+now+' 联网核验。以下为实时结果（仍请以官方链接原文为准）：';
+  }catch(err){
+    liveStatus.classList.add('err');
+    liveStatus.innerHTML='⚠ 实时核验在当前环境不可用（需在 claude.ai 客户端内运行）。请直接点击各事项的官方链接核对：'+
+      TRACKED.map((t,i)=>{
+        const ids=["edpb_li","omnibus","dataact","ftl","cbdf"];
+        const s=SRC[ids[i]];
+        return s?`<a class="cite cite-${s.type}" href="${s.url}" target="_blank" rel="noopener">${s.label}<span class="ext">↗</span></a>`:'';
+      }).join(' ');
+  }finally{
+    liveBtn.disabled=false;
+  }
+});
+
+buildNav();
+buildOverviewCards();
+buildTopics();
+buildSources('all');
+go('overview');
+</script>
+</body>
+</html>
